@@ -1,0 +1,40 @@
+‎<!DOCTYPE html>
+‎<html lang="en">
+‎<head>
+‎<meta charset="UTF-8">
+‎<meta name="viewport" content="width=device-width, initial-scale=1.0">
+‎<title>QonexAI™ Companion - Queue</title>
+‎<style>
+‎body{font-family:Arial,sans-serif;background:#0b1020;color:#fff;text-align:center;padding:40px 20px}
+‎.card{max-width:520px;margin:auto;background:#151b33;padding:30px;border-radius:16px}
+‎input,button{width:100%;padding:14px;margin:8px 0;border-radius:10px;border:0;box-sizing:border-box}
+‎button{background:#f5c542;font-weight:bold;cursor:pointer}
+‎.small{color:#c9d1ff;font-size:14px;line-height:1.5}
+‎.count{font-size:28px;font-weight:bold;color:#f5c542}
+‎</style>
+‎</head>
+‎<body>
+‎<div class="card">
+‎<h1>QonexAI™ Companion</h1>
+‎<p class="count">Queue: <span id="count">0</span> / 100</p>
+‎<p class="small">QonexAI™ Companion is in queue formation. Service remains inert until a minimum of 100 interested users are reached and Creator switches it on. Joining the queue shows interest only. No payment. No activation yet.</p>
+‎<form onsubmit="joinQueue(event)">
+‎<input id="name" placeholder="Your name" required>
+‎<input id="contact" placeholder="Phone or email" required>
+‎<button type="submit">Join Queue - Show Interest</button>
+‎</form>
+‎<p id="msg" class="small"></p>
+‎</div>
+‎<script>
+‎let count=Number(localStorage.getItem('qonexCount')||0);
+‎document.getElementById('count').textContent=count;
+‎function joinQueue(e){
+‎e.preventDefault();
+‎count++; localStorage.setItem('qonexCount',count);
+‎document.getElementById('count').textContent=count;
+‎document.getElementById('msg').textContent='Thank you. Your interest is recorded in this test queue. Please wait for switch-on notice.';
+‎e.target.reset();
+‎}
+‎</script>
+‎</body>
+‎</html>
