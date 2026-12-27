@@ -36,5 +36,23 @@
 ‎e.target.reset();
 ‎}
 ‎</script>
+  <button onclick="startTour()" style="position:fixed;bottom:20px;right:20px;padding:14px 20px;border-radius:30px;background:#00c853;color:#fff;border:0;font-weight:bold;z-index:9999">▶ Demo Tour</button>
+<div id="tour" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);color:#fff;z-index:10000;padding:30px;text-align:center">
+<h2 id="tTitle"></h2><p id="tText"></p>
+<p style="color:#ffeb3b">DEMO ONLY - NOT LIVE - Robots INERT</p>
+<button onclick="nextStep()">Next</button>
+<button onclick="document.getElementById('tour').style.display='none'">Exit</button>
+</div>
+<script>
+let s=0;const steps=[
+["1. Queue","True Start 0/100. Demo user DEMO-001 is not counted."],
+["2. Companion","QonexAI Companion helps you plan and learn."],
+["3. Robots","Robots are INERT in demo. Simulation only."],
+["4. Safety","No payment. No real robot action without Creator switch-on."],
+["5. Join","Like it? Join Queue to become a true user."]];
+function startTour(){s=0;show()}
+function show(){tour.style.display='block';tTitle.innerText=steps[s][0];tText.innerText=steps[s][1]}
+function nextStep(){s++;s<steps.length?show():tour.style.display='none'}
+</script>
 ‎</body>
 ‎</html>
