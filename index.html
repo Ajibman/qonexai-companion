@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -78,14 +78,19 @@ function go(id){
   location.hash=id;
 }
 function register(){
-  var n=parseInt(localStorage.getItem("qonexCount")||"0",10)+1;
-  localStorage.setItem("qonexCount",n);
+  var n=1;
+  try{
+    n=parseInt(localStorage.getItem("qonexCount")||"0",10)+1;
+    localStorage.setItem("qonexCount",n);
+  }catch(e){}
   document.getElementById("regMsg").textContent="Registered. Your queue number is "+n+".";
 }
 function interest(){
-  var list=JSON.parse(localStorage.getItem("qonexInterest")||"[]");
-  list.push({name:document.getElementById("intName").value,what:document.getElementById("intWhat").value});
-  localStorage.setItem("qonexInterest",JSON.stringify(list));
+  try{
+    var list=JSON.parse(localStorage.getItem("qonexInterest")||"[]");
+    list.push({name:document.getElementById("intName").value,what:document.getElementById("intWhat").value});
+    localStorage.setItem("qonexInterest",JSON.stringify(list));
+  }catch(e){}
   document.getElementById("intMsg").textContent="Thank you. Your interest is recorded on this device.";
 }
 function nextDemo(){
