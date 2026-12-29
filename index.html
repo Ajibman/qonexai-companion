@@ -1,127 +1,99 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>QonexAI™ Companion - Queue</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QonexAI™ Companion</title>
 <style>
-body{font-family:Arial,sans-serif;background:#0b1020;color:#fff;text-align:center;padding:40px 20px}
-.card{max-width:520px;margin:auto;background:#151b33;padding:30px;border-radius:16px}
-input,button,select{width:100%;padding:14px;margin:8px 0;border-radius:10px;border:0;box-sizing:border-box;font-size:16px}
-button{background:#f5c542;font-weight:bold;cursor:pointer}
-.small{color:#c9d1ff;font-size:14px;line-height:1.5}
-.count{font-size:28px;font-weight:bold;color:#f5c542}
-.view{display:none}.view.active{display:block}
+body{font-family:Arial,sans-serif;background:#0b1220;color:#fff;margin:0;padding:20px}
+.card{max-width:640px;margin:30px auto;background:#16213a;padding:24px;border-radius:16px;text-align:center}
+button{display:block;width:100%;padding:16px;margin:14px 0;border:0;border-radius:12px;font-size:18px;font-weight:bold;cursor:pointer}
+.blue{background:#1976d2;color:#fff}
+.orange{background:#ef6c00;color:#fff}
 .green{background:#00c853;color:#fff}
-.dark{background:#263159;color:#fff}
-.back{background:none;color:#f5c542;width:auto}
+.grey{background:#455a64;color:#fff}
+input,select{width:100%;padding:14px;margin:8px 0;border-radius:10px;border:0;box-sizing:border-box;font-size:16px}
+section{display:none}
+.warn{color:#ffcc80;font-weight:bold}
 </style>
 </head>
 <body>
 <div class="card">
 <h1>QonexAI™ Companion</h1>
 
-<!-- FRONT PAGE -->
-<section id="home" class="view">
-<p class="count">Queue: <span id="countHome">0</span> / 100</p>
-<p class="small">QonexAI™ Companion is in queue mode. Service remains inert until a minimum of 100 interested users are reached and Mastermind/Creator switches it on. Joining the queue shows interest only. No payment. No activation yet.</p>
-<button onclick="go('register')">👉 1. Register</button>
-<button class="dark" onclick="go('interest')">👉 2. Show Interest</button>
-<button class="green" onclick="go('demo')">👉 3. Demo Tour</button>
+<section id="home">
+<p>Choose one door:</p>
+<button class="blue" onclick="go('register')">1. Register</button>
+<button class="orange" onclick="go('interest')">2. Show Interest</button>
+<button class="green" onclick="go('demo')">3. Demo Tour</button>
 </section>
 
-<!-- 1. REGISTER -->
-<section id="register" class="view">
+<section id="register">
 <h2>Register</h2>
-<p class="count">Queue: <span id="count">0</span> / 100</p>
-<p class="small">Register here to join the queue. No payment. No activation yet.</p>
-<form onsubmit="joinQueue(event)">
-<input id="name" placeholder="Your name" required>
-<input id="contact" placeholder="Phone or email" required>
-<button type="submit">Join Queue</button>
-</form>
-<p id="msg" class="small"></p>
-<button class="back" onclick="go('home')">← Back</button>
+<p>Join the queue. No payment. No activation.</p>
+<input id="regName" placeholder="Your name">
+<input id="regPhone" placeholder="Phone / WhatsApp">
+<button class="blue" onclick="register()">Join Queue</button>
+<p id="regMsg"></p>
+<button class="grey" onclick="go('home')">← Back</button>
 </section>
 
-<!-- 2. SHOW INTEREST -->
-<section id="interest" class="view">
+<section id="interest">
 <h2>Show Interest</h2>
-<p class="small">This is the interested potential user register. It is separate from the queue.</p>
-<form onsubmit="showInterest(event)">
-<input id="intName" placeholder="Your name" required>
-<input id="intContact" placeholder="Phone or email" required>
-<select id="intDoor">
-<option>Learn</option><option>Work</option><option>Money</option>
-<option>Grow</option><option>Play</option><option>Not sure yet</option>
+<p>Tell us what interests you. No payment. No activation.</p>
+<input id="intName" placeholder="Your name">
+<select id="intWhat">
+<option>Home Companion</option>
+<option>Business Companion</option>
+<option>Health Support</option>
+<option>Other</option>
 </select>
-<button type="submit">Save My Interest</button>
-</form>
-<p id="intMsg" class="small"></p>
-<button class="back" onclick="go('home')">← Back</button>
+<button class="orange" onclick="interest()">Submit Interest</button>
+<p id="intMsg"></p>
+<button class="grey" onclick="go('home')">← Back</button>
 </section>
 
-<!-- 3. DEMO TOUR FRONT PAGE -->
-<section id="demo" class="view">
+<section id="demo">
 <h2>Demo Tour</h2>
-<p class="small">Welcome to QonexAI Companion. Tap the green button to start the tour.</p>
-<button class="green" onclick="startTour()">▶ Demo Tour</button>
-<button class="back" onclick="go('home')">← Back</button>
+<p class="warn">DEMO ONLY - NOT LIVE - Robots INERT</p>
+<p id="demoText">Welcome to the QonexAI Companion demo.</p>
+<button class="green" onclick="nextDemo()">▶ Demo Tour</button>
+<button class="grey" onclick="go('home')">← Back</button>
 </section>
-</div>
 
+</div>
 <script>
-let count=Number(localStorage.getItem('qonexCount')||0);
-function updateCount(){
-document.getElementById('count').textContent=count;
-document.getElementById('countHome').textContent=count;
-}
+var step=0;
+var steps=[
+"Welcome to the QonexAI Companion demo.",
+"Step 1: The Companion listens and understands.",
+"Step 2: The Companion reminds and assists.",
+"Step 3: Robots remain INERT in this demo.",
+"End of Demo Tour. DEMO ONLY - NOT LIVE."
+];
 function go(id){
-document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
-document.getElementById(id).classList.add('active');
-location.hash=id;
-updateCount();
+  var s=document.querySelectorAll("section");
+  for(var i=0;i<s.length;i++){s[i].style.display="none";}
+  document.getElementById(id).style.display="block";
+  location.hash=id;
 }
-function joinQueue(e){
-e.preventDefault();
-count++; localStorage.setItem('qonexCount',count);
-updateCount();
-document.getElementById('msg').textContent='Thank you. Your interest is recorded in this test queue. Please wait for switch-on notice.';
-e.target.reset();
+function register(){
+  var n=parseInt(localStorage.getItem("qonexCount")||"0",10)+1;
+  localStorage.setItem("qonexCount",n);
+  document.getElementById("regMsg").textContent="Registered. Your queue number is "+n+".";
 }
-function showInterest(e){
-e.preventDefault();
-let r=JSON.parse(localStorage.getItem('qonexInterest')||'[]');
-r.push({
-name:document.getElementById('intName').value,
-contact:document.getElementById('intContact').value,
-door:document.getElementById('intDoor').value,
-at:new Date().toISOString()
-});
-localStorage.setItem('qonexInterest',JSON.stringify(r));
-document.getElementById('intMsg').textContent='Thank you. Your interest is saved in the interested register.';
-e.target.reset();
+function interest(){
+  var list=JSON.parse(localStorage.getItem("qonexInterest")||"[]");
+  list.push({name:document.getElementById("intName").value,what:document.getElementById("intWhat").value});
+  localStorage.setItem("qonexInterest",JSON.stringify(list));
+  document.getElementById("intMsg").textContent="Thank you. Your interest is recorded on this device.";
 }
-let start=(location.hash||'#home').slice(1);
-go(document.getElementById(start)?start:'home');
-</script>
-
-<div id="tour" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);color:#fff;z-index:10000;padding:30px;text-align:center">
-<h2 id="tTitle"></h2><p id="tText"></p>
-<p style="color:#ffeb3b">DEMO ONLY - NOT LIVE - Robots INERT</p>
-<button onclick="nextStep()">Next</button>
-<button onclick="document.getElementById('tour').style.display='none'">Exit</button>
-</div>
-<script>
-let s=0;const steps=[
-["1. Queue","True Start 0/100. Demo user DEMO-001 is not counted."],
-["2. Companion","QonexAI Companion helps you plan and learn."],
-["3. Robots","Robots are INERT in demo. Simulation only."],
-["4. Safety","No payment. No real robot action without Creator switch-on."],
-["5. Join","Like it? Join Queue to become a true user."]];
-function startTour(){s=0;show()}
-function show(){tour.style.display='block';tTitle.innerText=steps[s][0];tText.innerText=steps[s][1]}
-function nextStep(){s++;s<steps.length?show():tour.style.display='none'}
+function nextDemo(){
+  step=(step+1)%steps.length;
+  document.getElementById("demoText").textContent=steps[step];
+}
+var h=location.hash.replace("#","");
+if(["register","interest","demo"].indexOf(h)>-1){go(h);}else{go("home");}
 </script>
 </body>
 </html>
