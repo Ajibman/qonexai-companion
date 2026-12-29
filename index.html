@@ -24,7 +24,7 @@ button{background:#f5c542;font-weight:bold;cursor:pointer}
 <!-- FRONT PAGE -->
 <section id="home" class="view">
 <p class="count">Queue: <span id="countHome">0</span> / 100</p>
-<p class="small">QonexAI™ Companion is in queue formation. Service remains inert until a minimum of 100 interested users are reached and Mastermind/Creator switches it on. Joining the queue shows interest only. No payment. No activation yet.</p>
+<p class="small">QonexAI™ Companion is in queue mode. Service remains inert until a minimum of 100 interested users are reached and Mastermind/Creator switches it on. Joining the queue shows interest only. No payment. No activation yet.</p>
 <button onclick="go('register')">👉 1. Register</button>
 <button class="dark" onclick="go('interest')">👉 2. Show Interest</button>
 <button class="green" onclick="go('demo')">👉 3. Demo Tour</button>
@@ -47,7 +47,7 @@ button{background:#f5c542;font-weight:bold;cursor:pointer}
 <!-- 2. SHOW INTEREST -->
 <section id="interest" class="view">
 <h2>Show Interest</h2>
-<p class="small">This is the interested register. It is separate from the queue.</p>
+<p class="small">This is the interested potential user register. It is separate from the queue.</p>
 <form onsubmit="showInterest(event)">
 <input id="intName" placeholder="Your name" required>
 <input id="intContact" placeholder="Phone or email" required>
@@ -64,7 +64,7 @@ button{background:#f5c542;font-weight:bold;cursor:pointer}
 <!-- 3. DEMO TOUR FRONT PAGE -->
 <section id="demo" class="view">
 <h2>Demo Tour</h2>
-<p class="small">Welcome to the front page. Tap the green button to start the tour.</p>
+<p class="small">Welcome to QonexAI Companion. Tap the green button to start the tour.</p>
 <button class="green" onclick="startTour()">▶ Demo Tour</button>
 <button class="back" onclick="go('home')">← Back</button>
 </section>
